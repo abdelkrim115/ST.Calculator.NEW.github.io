@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>University Grade Calculator</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f8;
+padding:20px;
+text-align:center;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+.buttons{
+margin-bottom:20px;
+}
+
+button{
+padding:10px 20px;
+margin:5px;
+font-size:16px;
+cursor:pointer;
+border:none;
+background:#2c3e50;
+color:white;
+border-radius:5px;
+}
+
+button:hover{
+background:#34495e;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+}
+
+table{
+border-collapse:collapse;
+width:100%;
+background:white;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:8px;
+text-align:center;
+}
+
+th{
+background:#2c3e50;
+color:white;
+}
+
+input{
+width:65px;
+text-align:center;
+}
+
+.semester{
+display:none;
+opacity:0;
+transform:translateY(20px);
+transition:all 0.4s ease;
+}
+
+.semester.active{
+display:block;
+opacity:1;
+transform:translateY(0);
+}
+
+.result{
+font-size:20px;
+margin-top:20px;
+font-weight:bold;
+}
+
+.details{
+margin-top:10px;
+}
+
+.pass{color:green;}
+.fail{color:red;}
+
+</style>
+</head>
+
+<body>
+
+<h1>University Grade Calculator</h1>
+
+<div class="buttons">
+<button onclick="showSemester('s1')">Semester 1</button>
+<button onclick="showSemester('s2')">Semester 2</button>
+</div>
+
+<div class="container">
+
+<!-- SEMESTER 1 -->
+
+<div id="s1" class="semester active">
+
+<h2>Semester 1</h2>
+
+<table>
+
+<tr>
+<th>Module</th>
+<th>Coef</th>
+<th>Exam</th>
+<th>TD</th>
+<th>Direct</th>
+</tr>
+
+<tr><td>Déontologique</td><td>1</td><td></td><td></td><td><input id="deon"></td></tr>
+
+<tr><td>Chimie</td><td>3</td>
+<td><input id="chim_e"></td>
+<td><input id="chim_td"></td>
+<td></td></tr>
+
+<tr><td>Analysis</td><td>3</td>
+<td><input id="ana_e"></td>
+<td><input id="ana_td"></td>
+<td></td></tr>
+
+<tr><td>Algèbre</td><td>2</td>
+<td><input id="alg_e"></td>
+<td><input id="alg_td"></td>
+<td></td></tr>
+
+<tr><td>Informatique</td><td>2</td><td></td><td></td><td><input id="info"></td></tr>
+
+<tr><td>MST</td><td>1</td><td></td><td></td><td><input id="mst"></td></tr>
+
+<tr><td>Mechanic</td><td>3</td>
+<td><input id="mech_e"></td>
+<td><input id="mech_td"></td>
+<td></td></tr>
+
+<tr><td>TP Chimie</td><td>1</td><td></td><td></td><td><input id="tp_chim"></td></tr>
+
+<tr><td>TP Mechanic</td><td>1</td><td></td><td></td><td><input id="tp_mech"></td></tr>
+
+</table>
+
+<button onclick="calcS1()">Calculate</button>
+
+<div class="result" id="res1"></div>
+<div class="details" id="det1"></div>
+
+</div>
+
+
+<!-- SEMESTER 2 -->
+
+<div id="s2" class="semester">
+
+<h2>Semester 2</h2>
+
+<table>
+
+<tr>
+<th>Module</th>
+<th>Coef</th>
+<th>Exam</th>
+<th>TD</th>
+<th>Direct</th>
+</tr>
+
+<tr><td>Analysis 2</td><td>3</td>
+<td><input id="ana2_e"></td>
+<td><input id="ana2_td"></td>
+<td></td></tr>
+
+<tr><td>Algebra 2</td><td>2</td>
+<td><input id="alg2_e"></td>
+<td><input id="alg2_td"></td>
+<td></td></tr>
+
+<tr><td>Electricity</td><td>3</td>
+<td><input id="elec_e"></td>
+<td><input id="elec_td"></td>
+<td></td></tr>
+
+<tr><td>Thermodynamics</td><td>3</td>
+<td><input id="therm_e"></td>
+<td><input id="therm_td"></td>
+<td></td></tr>
+
+<tr><td>Open Sources</td><td>2</td><td></td><td></td><td><input id="open"></td></tr>
+
+<tr><td>Informatique</td><td>2</td><td></td><td></td><td><input id="info2"></td></tr>
+
+<tr><td>TP Electricity</td><td>1</td><td></td><td></td><td><input id="tp_elec"></td></tr>
+
+<tr><td>TP Thermodynamics</td><td>1</td><td></td><td></td><td><input id="tp_therm"></td></tr>
+
+</table>
+
+<button onclick="calcS2()">Calculate</button>
+
+<div class="result" id="res2"></div>
+<div class="details" id="det2"></div>
+
+</div>
+
+</div>
+
+
+<script>
+
+function showSemester(id){
+
+document.querySelectorAll(".semester").forEach(s=>{
+s.classList.remove("active");
+});
+
+setTimeout(()=>{
+document.getElementById(id).classList.add("active");
+},50);
+
+}
+
+function v(id){
+let x=document.getElementById(id).value;
+if(x==="") return 0;
+x=parseFloat(x);
+if(isNaN(x)||x<0||x>20){
+alert("Grades must be between 0 and 20");
+throw "err";
+}
+return x;
+}
+
+function calcS1(){
+
+try{
+
+let chim=0.6*v("chim_e")+0.4*v("chim_td");
+let ana=0.6*v("ana_e")+0.4*v("ana_td");
+let alg=0.6*v("alg_e")+0.4*v("alg_td");
+let mech=0.6*v("mech_e")+0.4*v("mech_td");
+
+let sum=
+1*v("deon")+
+3*chim+
+3*ana+
+2*alg+
+2*v("info")+
+1*v("mst")+
+3*mech+
+1*v("tp_chim")+
+1*v("tp_mech");
+
+let avg=sum/17;
+
+let cls=avg>=10?"pass":"fail";
+let status=avg>=10?"PASSED ✅":"FAILED ❌";
+
+document.getElementById("res1").innerHTML=
+`Average: ${avg.toFixed(2)} / 20 <span class="${cls}">${status}</span>`;
+
+document.getElementById("det1").innerHTML=
+`Chimie: ${chim.toFixed(2)} | Analysis: ${ana.toFixed(2)} | Algèbre: ${alg.toFixed(2)} | Mechanic: ${mech.toFixed(2)}`;
+
+}catch(e){}
+
+}
+
+function calcS2(){
+
+try{
+
+let ana=0.6*v("ana2_e")+0.4*v("ana2_td");
+let alg=0.6*v("alg2_e")+0.4*v("alg2_td");
+let elec=0.6*v("elec_e")+0.4*v("elec_td");
+let therm=0.6*v("therm_e")+0.4*v("therm_td");
+
+let sum=
+3*ana+
+2*alg+
+3*elec+
+3*therm+
+2*v("open")+
+2*v("info2")+
+1*v("tp_elec")+
+1*v("tp_therm");
+
+let avg=sum/17;
+
+let cls=avg>=10?"pass":"fail";
+let status=avg>=10?"PASSED ✅":"FAILED ❌";
+
+document.getElementById("res2").innerHTML=
+`Average: ${avg.toFixed(2)} / 20 <span class="${cls}">${status}</span>`;
+
+document.getElementById("det2").innerHTML=
+`Analysis2: ${ana.toFixed(2)} | Algebra2: ${alg.toFixed(2)} | Electricity: ${elec.toFixed(2)} | Thermodynamics: ${therm.toFixed(2)}`;
+
+}catch(e){}
+
+}
+
+</script>
+
+</body>
+</html>
